@@ -28,6 +28,7 @@
 - [🏊 Online Demo](#🏊-online-demo)
 - [👨‍💻 Project Repository](#👨‍💻-project-repository)
 - [🔗 Documentation Links](#🔗-documentation-links)
+- [🐳 Docker Deployment](#🐳-docker-deployment)
 - [🤝 Sponsors](#🤝-sponsors)
 - [🥰 Acknowledgements](#🥰-acknowledgements)
 - [🤗 Additional Information](#🤗-additional-information)
@@ -84,6 +85,34 @@ Project-related introductions, usage, best practices, and other related content 
 >
 > - The deployment and use of this project require you to have a certain understanding of OpenLDAP. If you want to configure IM synchronization, you may also need some Go basics for debugging (in case of exceptions).
 > - The documentation is already quite detailed, and all topics covered in the documentation will no longer be provided as free services. If you encounter problems during installation and deployment, you can seek support through [paid services](http://ldapdoc.eryajf.net/pages/7eab1c/).
+
+## 🐳 Docker Deployment
+
+This project can be easily deployed using Docker and Docker Compose. We provide a Docker setup based on Ubuntu 24.04 with all configuration options available as environment variables.
+
+### Quick Start with Docker
+
+1. Clone the repository:
+   ```bash
+   git clone https://github.com/stdevPavelmc/go-ldap-admin.git
+   cd go-ldap-admin
+   ```
+
+2. Create a `.env` file from the example:
+   ```bash
+   cp .env.example .env
+   ```
+
+3. Edit the `.env` file to customize your configuration
+
+4. Start the services:
+   ```bash
+   docker-compose up -d
+   ```
+
+5. Access the application at http://localhost:8888 (or the port you configured)
+
+For detailed instructions on Docker deployment, configuration options, and troubleshooting, please refer to the [Docker Deployment Guide](./README.docker.md).
 
 ## 🤝 Sponsors
 

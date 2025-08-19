@@ -1,0 +1,79 @@
+version: '3'
+
+networks:
+  go-ldap-admin:
+    driver: bridge
+
+services:
+  go-ldap-admin:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: go-ldap-admin
+    hostname: go-ldap-admin
+    restart: always
+    environment:
+      # System configuration
+      SYSTEM_MODE: ${SYSTEM_MODE:-debug}
+      SYSTEM_URL_PATH_PREFIX: ${SYSTEM_URL_PATH_PREFIX:-api}
+      SYSTEM_PORT: ${SYSTEM_PORT:-8888}
+      SYSTEM_INIT_DATA: ${SYSTEM_INIT_DATA:-true}
+      
+      # Database configuration
+      DATABASE_DRIVER: ${DATABASE_DRIVER:-sqlite3}
+      DATABASE_SOURCE: ${DATABASE_SOURCE:-data/go-ldap-admin.db}
+      
+      # MySQL configuration (if using MySQL)
+      MYSQL_USERNAME: ${MYSQL_USERNAME:-root}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:-123456}
+      MYSQL_DATABASE: ${MYSQL_DATABASE:-go_ldap_admin}
+      MYSQL_HOST: ${MYSQL_HOST:-mysql}
+      MYSQL_PORT: ${MYSQL_PORT:-3306}
+      
+      # LDAP configuration
+      LDAP_URL: ${LDAP_URL:-ldap://openldap:389}
+      LDAP_MAX_CONN: ${LDAP_MAX_CONN:-10}
+      LDAP_BASE_DN: ${LDAP_BASE_DN:-dc=example,dc=org}
+      LDAP_ADMIN_DN: ${LDAP_ADMIN_DN:-cn=admin,dc=example,dc=org}
+      LDAP_ADMIN_PASS: ${LDAP_ADMIN_PASS:-admin}
+      LDAP_USER_DN: ${LDAP_USER_DN:-ou=people,dc=example,dc=org}
+      LDAP_USER_INIT_PASSWORD: ${LDAP_USER_INIT_PASSWORD:-123456}
+      LDAP_DEFAULT_EMAIL_SUFFIX: ${LDAP_DEFAULT_EMAIL_SUFFIX:-example.org}
+      
+      # Email configuration
+      EMAIL_HOST: ${EMAIL_HOST:-smtp.example.com}
+      EMAIL_PORT: ${EMAIL_PORT:-465}
+      EMAIL_USER: ${EMAIL_USER:-user@example.com}
+      EMAIL_PASS: ${EMAIL_PASS:-password}
+      EMAIL_FROM: ${EMAIL_FROM:-Go LDAP Admin}
+      
+      # Wait for dependencies
+      WAIT_HOSTS: ${WAIT_HOSTS:-openldap:389}
+    ports:
+      - "${HOST_PORT:-8888}:8888"
+    volumes:
+      - ./data:/app/data
+    depends_on:
+      - openldap
+    networks:
+      - go-ldap-admin
+
+  openldap:
+    image: osixia/openldap:1.5.0
+    container_name: go-ldap-admin-openldap
+    hostname: go-ldap-admin-openldap
+    restart: always
+    environment:
+      TZ: ${TZ:-UTC}
+      LDAP_ORGANISATION: ${LDAP_ORGANISATION:-Example Inc}
+      LDAP_DOMAIN: ${LDAP_DOMAIN:-example.org}
+      LDAP_ADMIN_PASSWORD: ${LDAP_ADMIN_PASSWORD:-admin}
+    command: ["--copy-service"]
+    volumes:
+      - ./data/openldap/database:/var/lib/ldap
+      - ./data/openldap/config:/etc/ldap/slapd.d
+    ports:
+      - "${LDAP_HOST_PORT:-389}:389"
+    networks:
+      - go-ldap-admin
+
