@@ -10,7 +10,7 @@
 [![GitHub license](https://img.shields.io/github/license/eryajf/go-ldap-admin)](https://github.com/eryajf/go-ldap-admin/blob/main/LICENSE)
 [![Commits](https://img.shields.io/github/commit-activity/m/eryajf/go-ldap-admin?color=ffff00)](https://github.com/eryajf/go-ldap-admin/commits/main)
 
-<p> 🌉 基于Go+Vue实现的openLDAP后台管理项目 🌉</p>
+<p> 🌉 OpenLDAP backend management project based on Go+Vue 🌉</p>
 
 <img src="https://cdn.jsdelivr.net/gh/eryajf/tu@main/img/image_20240420_214408.gif" width="800"  height="3">
 </div><br>
@@ -22,121 +22,121 @@
 
 <!-- START doctoc generated TOC please keep comment here to allow auto update -->
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
-**目录**
+**Table of Contents**
 
-- [ℹ️ 项目简介](#-%E9%A1%B9%E7%9B%AE%E7%AE%80%E4%BB%8B)
-- [🏊 在线体验](#-%E5%9C%A8%E7%BA%BF%E4%BD%93%E9%AA%8C)
-- [👨‍💻 项目地址](#-%E9%A1%B9%E7%9B%AE%E5%9C%B0%E5%9D%80)
-- [🔗 文档快链](#-%E6%96%87%E6%A1%A3%E5%BF%AB%E9%93%BE)
-- [🤝 赞助商](#-%E8%B5%9E%E5%8A%A9%E5%95%86)
-- [🥰 感谢](#-%E6%84%9F%E8%B0%A2)
-- [🤗 另外](#-%E5%8F%A6%E5%A4%96)
-- [🤑 捐赠](#-%E6%8D%90%E8%B5%A0)
-- [📝 使用登记](#-%E4%BD%BF%E7%94%A8%E7%99%BB%E8%AE%B0)
-- [💎 优秀软件推荐](#-%E4%BC%98%E7%A7%80%E8%BD%AF%E4%BB%B6%E6%8E%A8%E8%8D%90)
-- [🤝 贡献者](#-%E8%B4%A1%E7%8C%AE%E8%80%85)
+- [ℹ️ Project Introduction](#ℹ️-project-introduction)
+- [🏊 Online Demo](#🏊-online-demo)
+- [👨‍💻 Project Repository](#👨‍💻-project-repository)
+- [🔗 Documentation Links](#🔗-documentation-links)
+- [🤝 Sponsors](#🤝-sponsors)
+- [🥰 Acknowledgements](#🥰-acknowledgements)
+- [🤗 Additional Information](#🤗-additional-information)
+- [🤑 Donations](#🤑-donations)
+- [📝 Usage Records](#📝-usage-records)
+- [💎 Excellent Software Recommendations](#💎-excellent-software-recommendations)
+- [🤝 Contributors](#🤝-contributors)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
-## ℹ️ 项目简介
+## ℹ️ Project Introduction
 
-`go-ldap-admin`旨在为`OpenLDAP`服务端提供一个简单易用，清晰美观的现代化管理后台。
+`go-ldap-admin` aims to provide a simple, easy-to-use, clear, and aesthetically pleasing modern management backend for the `OpenLDAP` server.
 
-> 在完成针对`OpenLDAP`的管理能力之下，支持对`钉钉`，`企业微信`，`飞书`的集成，用户可以选择手动或者自动同步组织架构以及员工信息到平台中，让`go-ldap-admin`项目成为打通企业 IM 与企业内网应用之间的桥梁。
+> In addition to providing management capabilities for `OpenLDAP`, it supports integration with `DingTalk`, `WeChat Work`, and `Feishu`. Users can choose to manually or automatically synchronize organizational structures and employee information to the platform, making the `go-ldap-admin` project a bridge between enterprise IM and internal applications.
 
-## 🏊 在线体验
+## 🏊 Online Demo
 
-提供在线体验地址如下：
+Online demo address:
 
-- 地址：[http://61.171.114.86:8888](http://61.171.114.86:8888)
-- 登陆信息：admin/123456
+- URL: [http://61.171.114.86:8888](http://61.171.114.86:8888)
+- Login credentials: admin/123456
 
-> 在线环境可能不稳，如果遇到访问异常，或者数据错乱，请联系我进行修复。请勿填写个人敏感信息。
+> The online environment may be unstable. If you encounter access issues or data errors, please contact me for repairs. Please do not enter any sensitive personal information.
 
 
-**页面功能概览：**
+**Page Function Overview:**
 
-|    ![登录页](https://cdn.jsdelivr.net/gh/eryajf/tu/img/image_20220724_165411.png)    | ![首页](https://cdn.jsdelivr.net/gh/eryajf/tu/img/image_20220724_165545.png)      |
+|    ![Login Page](https://cdn.jsdelivr.net/gh/eryajf/tu/img/image_20220724_165411.png)    | ![Home Page](https://cdn.jsdelivr.net/gh/eryajf/tu/img/image_20220724_165545.png)      |
 | :----------------------------------------------------------------------------------: | --------------------------------------------------------------------------------- |
-|   ![用户管理](https://cdn.jsdelivr.net/gh/eryajf/tu/img/image_20220724_165623.png)   | ![分组管理](https://cdn.jsdelivr.net/gh/eryajf/tu/img/image_20220724_165701.png)  |
-| ![字段关系管理](https://cdn.jsdelivr.net/gh/eryajf/tu/img/image_20220724_165853.png) | ![菜单管理](https://cdn.jsdelivr.net/gh/eryajf/tu/img/image_20220724_165954.png)  |
-|   ![接口管理](https://cdn.jsdelivr.net/gh/eryajf/tu/img/image_20220724_170015.png)   | ![操作日志](https://cdn.jsdelivr.net/gh/eryajf/tu/img/image_20220724_170035.png)  |
+|   ![User Management](https://cdn.jsdelivr.net/gh/eryajf/tu/img/image_20220724_165623.png)   | ![Group Management](https://cdn.jsdelivr.net/gh/eryajf/tu/img/image_20220724_165701.png)  |
+| ![Field Relationship Management](https://cdn.jsdelivr.net/gh/eryajf/tu/img/image_20220724_165853.png) | ![Menu Management](https://cdn.jsdelivr.net/gh/eryajf/tu/img/image_20220724_165954.png)  |
+|   ![API Management](https://cdn.jsdelivr.net/gh/eryajf/tu/img/image_20220724_170015.png)   | ![Operation Logs](https://cdn.jsdelivr.net/gh/eryajf/tu/img/image_20220724_170035.png)  |
 |  ![swag](https://cdn.jsdelivr.net/gh/eryajf/tu@main/img/image_20240521_213841.png)   | ![swag](https://cdn.jsdelivr.net/gh/eryajf/tu@main/img/image_20240521_214025.png) |
 
-## 👨‍💻 项目地址
+## 👨‍💻 Project Repository
 
-| 分类 |                     GitHub                     |                        Gitee                        |
+| Category |                     GitHub                     |                        Gitee                        |
 | :--: | :--------------------------------------------: | :-------------------------------------------------: |
-| 后端 |  https://github.com/eryajf/go-ldap-admin.git   |  https://gitee.com/eryajf-world/go-ldap-admin.git   |
-| 前端 | https://github.com/eryajf/go-ldap-admin-ui.git | https://gitee.com/eryajf-world/go-ldap-admin-ui.git |
+| Backend |  https://github.com/eryajf/go-ldap-admin.git   |  https://gitee.com/eryajf-world/go-ldap-admin.git   |
+| Frontend | https://github.com/eryajf/go-ldap-admin-ui.git | https://gitee.com/eryajf-world/go-ldap-admin-ui.git |
 
-## 🔗 文档快链
+## 🔗 Documentation Links
 
-项目相关介绍，使用，最佳实践等相关内容，都会在官方文档呈现，如有疑问，请先阅读官方文档，以下列举以下常用快链。
+Project-related introductions, usage, best practices, and other related content will be presented in the official documentation. If you have any questions, please read the official documentation first. Below are some commonly used quick links.
 
-- [官网地址](http://ldapdoc.eryajf.net)
-- [项目背景](http://ldapdoc.eryajf.net/pages/101948/)
-- [快速开始](http://ldapdoc.eryajf.net/pages/706e78/)
-- [功能概览](http://ldapdoc.eryajf.net/pages/7a40de/)
-- [本地开发](http://ldapdoc.eryajf.net/pages/cb7497/)
+- [Official Website](http://ldapdoc.eryajf.net)
+- [Project Background](http://ldapdoc.eryajf.net/pages/101948/)
+- [Quick Start](http://ldapdoc.eryajf.net/pages/706e78/)
+- [Feature Overview](http://ldapdoc.eryajf.net/pages/7a40de/)
+- [Local Development](http://ldapdoc.eryajf.net/pages/cb7497/)
 
-> **说明：**
+> **Note:**
 >
-> - 本项目的部署与使用需要你对 OpenLDAP 有一定的掌握，如果想要配置 IM 同步，可能还需要一定的 go 基础来调试(如有异常时)。
-> - 文档已足够详尽，所有文档已讲过的，将不再提供免费的服务。如果你在安装部署时遇到问题，可通过[付费服务](http://ldapdoc.eryajf.net/pages/7eab1c/)寻求支持。
+> - The deployment and use of this project require you to have a certain understanding of OpenLDAP. If you want to configure IM synchronization, you may also need some Go basics for debugging (in case of exceptions).
+> - The documentation is already quite detailed, and all topics covered in the documentation will no longer be provided as free services. If you encounter problems during installation and deployment, you can seek support through [paid services](http://ldapdoc.eryajf.net/pages/7eab1c/).
 
-## 🤝 赞助商
+## 🤝 Sponsors
 
 [![](https://cdn.jsdelivr.net/gh/eryajf/tu@main/img/image_20241231_214509.webp)](https://gpt302.saaslink.net/fGvlvo/)
 
-> [302.AI](https://gpt302.saaslink.net/fGvlvo) 是一个按需付费的一站式企业级AI应用平台，开放平台，开源生态。
+> [302.AI](https://gpt302.saaslink.net/fGvlvo) is a pay-as-you-go one-stop enterprise-level AI application platform, open platform, and open-source ecosystem.
 >
-> - [点击注册](https://gpt302.saaslink.net/fGvlvo): 立即获得 1PTC(1PTC=1 美金，约为 7 人民币)代币。
-> - 集合了最新最全的AI模型和品牌，包括但不限于语言模型、图像模型、声音模型、视频模型。
-> - 在基础模型上进行深度应用开发，做到让小白用户都可以零门槛上手使用，无需学习成本。
-> - 零月费，所有功能按需付费，全面开放，做到真正的门槛低，上限高。
-> - 创新的使用模式，管理和使用分离，面向团队和中小企业，一人管理，多人使用。
-> - 所有AI能力均提供API接入，所有应用开源支持自行定制（进行中）。
-> - 强大的开发团队，每周推出2-3个新应用，平台功能每日更新。
+> - [Click to register](https://gpt302.saaslink.net/fGvlvo): Get 1 PTC (1 PTC = 1 USD, approximately 7 RMB) token immediately.
+> - Integrates the latest and most comprehensive AI models and brands, including but not limited to language models, image models, voice models, and video models.
+> - Develops deep applications on basic models, making it easy for even novice users to get started without a learning curve.
+> - Zero monthly fee, all features pay-as-you-go, fully open, with truly low entry barriers and high upper limits.
+> - Innovative usage model, management and usage separation, oriented towards teams and SMEs, one person manages, multiple people use.
+> - All AI capabilities provide API access, all applications support open source and customization (in progress).
+> - Powerful development team, releasing 2-3 new applications every week, with platform features updated daily.
 
-## 🥰 感谢
+## 🥰 Acknowledgements
 
-感谢如下优秀的项目，没有这些项目，不可能会有 go-ldap-admin：
+Thanks to the following excellent projects, without which go-ldap-admin would not be possible:
 
-- 后端技术栈
+- Backend Technology Stack
   - [Gin-v1.6.3](https://github.com/gin-gonic/gin)
   - [Gorm-v1.24.5](https://github.com/go-gorm/gorm)
   - [Sqlite-v1.7.0](https://github.com/glebarez/sqlite)
   - [Go-ldap-v3.4.2](https://github.com/go-ldap/ldap)
   - [Casbin-v2.22.0](https://github.com/casbin/casbin)
-- 前端技术栈
+- Frontend Technology Stack
 
   - [axios](https://github.com/axios/axios)
   - [element-ui](https://github.com/ElemeFE/element)
 
-- 另外感谢
-  - [go-web-mini](https://github.com/gnimli/go-web-mini)：项目基于该项目重构而成，感谢作者的付出。
-  - 感谢 [nangongchengfeng](https://github.com/nangongchengfeng) 提交的 [swagger](https://github.com/eryajf/go-ldap-admin/pull/345) 功能。
+- Additional Thanks
+  - [go-web-mini](https://github.com/gnimli/go-web-mini): The project was rebuilt based on this project, thanks to the author's contribution.
+  - Thanks to [nangongchengfeng](https://github.com/nangongchengfeng) for submitting the [swagger](https://github.com/eryajf/go-ldap-admin/pull/345) functionality.
 
-## 🤗 另外
+## 🤗 Additional Information
 
-- 如果觉得项目不错，麻烦动动小手点个 ⭐️star⭐️!
-- 如果你还有其他想法或者需求，欢迎在 issue 中交流！
+- If you think the project is good, please give it a ⭐️star⭐️!
+- If you have other ideas or needs, feel free to discuss them in the issues!
 
-## 🤑 捐赠
+## 🤑 Donations
 
-如果你觉得这个项目对你有帮助，你可以请作者喝杯咖啡 ☕️ [点我](http://ldapdoc.eryajf.net/pages/2b6725/)
+If you find this project helpful, you can buy the author a coffee ☕ [Click here](http://ldapdoc.eryajf.net/pages/2b6725/)
 
-## 📝 使用登记
+## 📝 Usage Records
 
-如果你所在公司使用了该项目，烦请在这里留下脚印，感谢支持 🥳 [点我](https://github.com/eryajf/go-ldap-admin/issues/18)
+If your company is using this project, please leave your footprint here, thanks for your support 🥳 [Click here](https://github.com/eryajf/go-ldap-admin/issues/18)
 
-## 💎 优秀软件推荐
+## 💎 Excellent Software Recommendations
 
-- [🦄 TenSunS：高效易用的 Consul Web 运维平台](https://github.com/starsliao/TenSunS)
-- [ Next Terminal：一个简单好用安全的开源交互审计堡垒机系统](https://github.com/dushixiang/next-terminal)
+- [🦄 TenSunS: Efficient and easy-to-use Consul Web operations platform](https://github.com/starsliao/TenSunS)
+- [Next Terminal: A simple, user-friendly, and secure open-source interactive audit bastion system](https://github.com/dushixiang/next-terminal)
 
-## 🤝 贡献者
+## 🤝 Contributors
 
 <!-- readme: collaborators,contributors -start -->
 <table>
@@ -145,7 +145,7 @@
         <a href="https://github.com/eryajf">
             <img src="https://avatars.githubusercontent.com/u/33259379?v=4" width="100;" alt="eryajf"/>
             <br />
-            <sub><b>二丫讲梵</b></sub>
+            <sub><b>Eryajf</b></sub>
         </a>
     </td>
     <td align="center">
@@ -173,7 +173,7 @@
         <a href="https://github.com/nangongchengfeng">
             <img src="https://avatars.githubusercontent.com/u/46562911?v=4" width="100;" alt="nangongchengfeng"/>
             <br />
-            <sub><b>南宫乘风</b></sub>
+            <sub><b>Nangongchengfeng</b></sub>
         </a>
     </td>
     <td align="center">
@@ -214,3 +214,4 @@
     </td></tr>
 </table>
 <!-- readme: collaborators,contributors -end -->
+

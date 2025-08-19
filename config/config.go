@@ -11,10 +11,10 @@ import (
 	"go.uber.org/zap/zapcore"
 )
 
-// 系统配置，对应yml
-// viper内置了mapstructure, yml文件用"-"区分单词, 转为驼峰方便
+// System configuration, corresponding to yml
+// viper has built-in mapstructure, yml files use "-" to separate words, converted to camelCase for convenience
 
-// 全局配置变量
+// Global configuration variable
 var Conf = new(config)
 
 //go:embed go-ldap-admin-priv.pem
@@ -38,42 +38,42 @@ type config struct {
 	FeiShu    *FeiShuConfig    `mapstructure:"feishu" json:"feiShu"`
 }
 
-// 设置读取配置信息
+// Set up reading configuration information
 func InitConfig() {
 	workDir, err := os.Getwd()
 	if err != nil {
-		panic(fmt.Errorf("读取应用目录失败:%s", err))
+		panic(fmt.Errorf("Failed to read application directory: %s", err))
 	}
 	viper.SetConfigName("config")
 	viper.SetConfigType("yml")
 	viper.AddConfigPath(workDir + "/")
-	// 读取配置信息
+	// Read configuration information
 	err = viper.ReadInConfig()
 
-	// 热更新配置
+	// Hot update configuration
 	viper.WatchConfig()
 	viper.OnConfigChange(func(e fsnotify.Event) {
-		// 将读取的配置信息保存至全局变量Conf
+		// Save the read configuration information to the global variable Conf
 		if err := viper.Unmarshal(Conf); err != nil {
-			panic(fmt.Errorf("初始化配置文件失败:%s", err))
+			panic(fmt.Errorf("Failed to initialize configuration file: %s", err))
 		}
-		// 读取rsa key
+		// Read rsa key
 		Conf.System.RSAPublicBytes = pub
 		Conf.System.RSAPrivateBytes = priv
 	})
 
 	if err != nil {
-		panic(fmt.Errorf("读取配置文件失败:%s", err))
+		panic(fmt.Errorf("Failed to read configuration file: %s", err))
 	}
-	// 将读取的配置信息保存至全局变量Conf
+	// Save the read configuration information to the global variable Conf
 	if err := viper.Unmarshal(Conf); err != nil {
-		panic(fmt.Errorf("初始化配置文件失败:%s", err))
+		panic(fmt.Errorf("Failed to initialize configuration file: %s", err))
 	}
-	// 读取rsa key
+	// Read rsa key
 	Conf.System.RSAPublicBytes = pub
 	Conf.System.RSAPrivateBytes = priv
 
-	// 部分配合通过环境变量加载
+	// Some configurations can be loaded through environment variables
 	dbDriver := os.Getenv("DB_DRIVER")
 	if dbDriver != "" {
 		Conf.Database.Driver = dbDriver
@@ -242,3 +242,4 @@ type FeiShuConfig struct {
 	DeptList      []string `mapstructure:"dept-list" json:"deptList"`
 	IsUpdateSyncd bool     `mapstructure:"is-update-syncd" json:"isUpdateSyncd"`
 }
+
