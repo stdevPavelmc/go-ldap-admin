@@ -1,13 +1,14 @@
-<!-- 请务必在创建PR前，在右侧 Labels 选项中加上label的其中一个: [feature]、[fix]、[documentation] 。以便于Actions自动生成Releases时自动对PR进行归类。-->
+<!-- Please be sure to add one of these labels in the Labels option on the right before creating a PR: [feature], [fix], [documentation]. This is to help Actions automatically generate Releases and categorize PRs. -->
 
-**在提出此拉取请求时，我确认了以下几点（请复选框）：**
+**When submitting this pull request, I confirm the following points (please check the boxes):**
 
-- [ ] 我已阅读并理解[贡献者指南](https://github.com/eryajf/go-ldap-admin/blob/main/CONTRIBUTING.md)。
-- [ ] 我已检查没有与此请求重复的拉取请求。
-- [ ] 我已经考虑过，并确认这份呈件对其他人很有价值。
-- [ ] 我接受此提交可能不会被使用，并根据维护人员的意愿关闭拉取请求。
+- [ ] I have read and understood the [Contributor Guidelines](https://github.com/eryajf/go-ldap-admin/blob/main/CONTRIBUTING.md).
+- [ ] I have checked that there are no duplicate pull requests for this request.
+- [ ] I have considered and confirmed that this submission is valuable to others.
+- [ ] I accept that this submission may not be used and may be closed at the maintainer's discretion.
 
-**填写 PR 内容：**
+**PR Content:**
 
 -
 -
+
